@@ -645,6 +645,46 @@
       color: var(--white);
     }
     .pricing-card.featured .pricing-cta:hover { background: var(--white); color: var(--black); }
+    .keepsake-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--white);
+      border: 1px solid var(--light-grey);
+      padding: 24px 32px;
+      margin-top: 2px;
+    }
+    .keepsake-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin: 0 0 4px;
+    }
+    .keepsake-name span { color: var(--accent); }
+    .keepsake-desc {
+      font-size: 12px;
+      color: var(--grey);
+      margin: 0;
+      max-width: 520px;
+    }
+    .keepsake-cta {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 24px;
+      border: 1px solid var(--black);
+      color: var(--black);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .keepsake-cta:hover { background: var(--black); color: var(--white); }
+    @media (max-width: 1024px) {
+      .keepsake-strip { flex-direction: column; align-items: flex-start; }
+    }
     .addons {
       margin-top: 64px;
     }
@@ -1132,7 +1172,8 @@
     <div class="divider"></div>
     <p class="section-body">
       Candid, unposed photography for the celebrations that bring your people together — birthdays, baby showers,
-      family milestones and community events. Three packages, sized to the length and scale of your event.
+      family milestones and community events. Three packages, sized to the length and scale of your event —
+      plus a shorter Keepsake option below if you just need an hour.
     </p>
   </div>
 
@@ -1217,6 +1258,14 @@
       </ul>
       <a href="#contact" class="pricing-cta">Enquire Now</a>
     </div>
+  </div>
+
+  <div class="keepsake-strip">
+    <div>
+      <p class="keepsake-name">The Keepsake — <span>$299</span></p>
+      <p class="keepsake-desc">A shorter session for a quick celebration — 1 hour, 25–40 handpicked &amp; professionally edited images, standard delivery.</p>
+    </div>
+    <a href="#contact" class="keepsake-cta">Enquire Now</a>
   </div>
 
   <div class="addons">
@@ -1369,6 +1418,7 @@
           <option>The Moment — $399</option>
           <option>The Full Story — $599 (Most Popular)</option>
           <option>The Chapter — $899</option>
+          <option>The Keepsake — $299</option>
           <option>The Elopement — $899 (Wedding)</option>
           <option>The Intimate Wedding — $1,399 (Wedding, Most Popular)</option>
           <option>The Celebration — $1,899 (Wedding)</option>
