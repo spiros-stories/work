@@ -300,12 +300,15 @@
       position: relative;
       display: inline-flex;
       border: 1px solid var(--black);
+      overflow: hidden;
+      box-sizing: border-box;
     }
     #gallery.night .daynight-toggle { border-color: rgba(255,255,255,0.3); }
     .daynight-thumb {
       position: absolute;
-      top: -1px; bottom: -1px; left: -1px;
+      top: 0; bottom: 0; left: 0;
       width: 50%;
+      box-sizing: border-box;
       border: 2px solid var(--accent);
       pointer-events: none;
       transition: transform 0.35s cubic-bezier(.65,0,.35,1);
@@ -329,7 +332,6 @@
     .portfolio-card[data-period="night"] { display: none; }
     #gallery.night .portfolio-card[data-period="day"] { display: none; }
     #gallery.night .portfolio-card[data-period="night"] { display: block; }
-    #gallery.night .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
 
     .portfolio-grid {
       display: grid;
@@ -1077,7 +1079,6 @@
     @media (max-width: 500px) {
       .portfolio-grid { grid-template-columns: 1fr; }
       .portfolio-card { aspect-ratio: 4/3; }
-      #gallery.night .portfolio-grid { grid-template-columns: 1fr; max-width: 100%; }
     }
   </style>
 </head>
