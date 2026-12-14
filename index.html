@@ -530,8 +530,8 @@
     }
     .pricing-card:hover { transform: translateY(-4px); }
     .pricing-card.featured {
-      background: var(--accent);
-      color: var(--black);
+      background: #4e2f1f;
+      color: var(--white);
     }
     .pricing-badge {
       position: absolute;
@@ -577,14 +577,14 @@
       color: var(--grey);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-duration { color: rgba(0,0,0,0.5); }
+    .pricing-card.featured .pricing-duration { color: rgba(255,255,255,0.6); }
     .pricing-divider {
       width: 32px;
       height: 1px;
       background: var(--light-grey);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-divider { background: rgba(0,0,0,0.2); }
+    .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.25); }
     .pricing-tagline {
       font-size: 12px;
       font-style: italic;
@@ -592,7 +592,7 @@
       margin-bottom: 24px;
       line-height: 1.6;
     }
-    .pricing-card.featured .pricing-tagline { color: rgba(0,0,0,0.55); }
+    .pricing-card.featured .pricing-tagline { color: rgba(255,255,255,0.6); }
     .pricing-sub-label {
       font-size: 9px;
       font-weight: 500;
@@ -602,7 +602,7 @@
       margin-bottom: 10px;
       margin-top: 24px;
     }
-    .pricing-card.featured .pricing-sub-label { color: rgba(0,0,0,0.7); }
+    .pricing-card.featured .pricing-sub-label { color: var(--accent); }
     .ideally-for-list {
       margin-bottom: 0;
     }
@@ -621,8 +621,8 @@
       color: var(--black);
     }
     .pricing-card.featured .pricing-features li {
-      border-bottom-color: rgba(0,0,0,0.12);
-      color: rgba(0,0,0,0.75);
+      border-bottom-color: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85);
     }
     .pricing-features li::before {
       content: '—';
@@ -631,7 +631,7 @@
       flex-shrink: 0;
       margin-top: 3px;
     }
-    .pricing-card.featured .pricing-features li::before { color: var(--black); }
+    .pricing-card.featured .pricing-features li::before { color: var(--accent); }
     .pricing-cta {
       display: block;
       text-align: center;
