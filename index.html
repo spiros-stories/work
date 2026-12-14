@@ -126,9 +126,9 @@
       color: var(--white);
       background: var(--black);
       padding: 12px 24px;
-      transition: background 0.2s;
+      transition: box-shadow 0.2s;
     }
-    .nav-cta:hover { background: var(--accent); }
+    .nav-cta:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 
     /* ─── HAMBURGER ───────────────────────────────────── */
     .hamburger {
@@ -237,9 +237,9 @@
       color: var(--white);
       background: var(--black);
       padding: 16px 32px;
-      transition: background 0.2s;
+      transition: box-shadow 0.2s;
     }
-    .btn-primary:hover { background: var(--accent); }
+    .btn-primary:hover { box-shadow: inset 0 -3px 0 var(--accent); }
     .btn-secondary {
       font-size: 10px;
       font-weight: 500;
@@ -285,10 +285,42 @@
     }
 
     /* ─── GALLERY / PORTFOLIO ─────────────────────────── */
-    #gallery { background: var(--white); }
+    #gallery { background: var(--white); transition: background 0.4s; }
+    #gallery.night { background: var(--black); color: var(--white); }
+    #gallery.night .section-title { color: var(--white); }
     .gallery-header {
       margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
     }
+    .daynight-toggle {
+      display: inline-flex;
+      border: 1px solid var(--black);
+    }
+    #gallery.night .daynight-toggle { border-color: var(--white); }
+    .daynight-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px 22px;
+      color: var(--black);
+      transition: background 0.2s, color 0.2s;
+    }
+    #gallery.night .daynight-btn { color: var(--white); }
+    .daynight-btn.active { background: var(--black); color: var(--white); }
+    #gallery.night .daynight-btn.active { background: var(--white); color: var(--black); }
+    .portfolio-card[data-period="night"] { display: none; }
+    #gallery.night .portfolio-card[data-period="day"] { display: none; }
+    #gallery.night .portfolio-card[data-period="night"] { display: block; }
+    #gallery.night .portfolio-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
 
     .portfolio-grid {
       display: grid;
@@ -865,9 +897,9 @@
       cursor: pointer;
       margin-top: 8px;
       align-self: flex-start;
-      transition: background 0.2s;
+      transition: box-shadow 0.2s;
     }
-    .form-submit:hover { background: var(--accent); }
+    .form-submit:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 
     .contact-info { padding-top: 8px; }
     .contact-item {
@@ -1036,6 +1068,7 @@
     @media (max-width: 500px) {
       .portfolio-grid { grid-template-columns: 1fr; }
       .portfolio-card { aspect-ratio: 4/3; }
+      #gallery.night .portfolio-grid { grid-template-columns: 1fr; max-width: 100%; }
     }
   </style>
 </head>
@@ -1117,10 +1150,14 @@
 <section id="gallery">
   <div class="gallery-header">
     <h2 class="section-title">My Work</h2>
+    <div class="daynight-toggle" role="group" aria-label="Day or night portfolio">
+      <button type="button" class="daynight-btn active" data-mode="day" onclick="setGalleryMode('day')">Day</button>
+      <button type="button" class="daynight-btn" data-mode="night" onclick="setGalleryMode('night')">Night</button>
+    </div>
   </div>
   <div class="portfolio-grid">
 
-    <a href="gallery-babyshowers.html" class="portfolio-card">
+    <a href="gallery-babyshowers.html" class="portfolio-card" data-period="day">
       <img src="babyshowers-thumbnail.jpg"
            alt="Baby Showers" loading="lazy" onload="this.classList.add('loaded')" />
       <div class="portfolio-overlay"></div>
@@ -1130,7 +1167,7 @@
       </div>
     </a>
 
-    <a href="gallery-birthdays.html" class="portfolio-card">
+    <a href="gallery-birthdays.html" class="portfolio-card" data-period="day">
       <img src="birthday-thumbnail.jpg"
            alt="Birthdays" loading="lazy" onload="this.classList.add('loaded')" />
       <div class="portfolio-overlay"></div>
@@ -1140,7 +1177,7 @@
       </div>
     </a>
 
-    <a href="gallery-community.html" class="portfolio-card">
+    <a href="gallery-community.html" class="portfolio-card" data-period="day">
       <img src="community-events-thumbnail.jpg"
            alt="Community Events" loading="lazy" onload="this.classList.add('loaded')" />
       <div class="portfolio-overlay"></div>
@@ -1150,7 +1187,7 @@
       </div>
     </a>
 
-    <a href="gallery-stories.html" class="portfolio-card">
+    <a href="gallery-stories.html" class="portfolio-card" data-period="day">
       <img src="special-occasions-thumbnail.jpg"
            alt="Special Occasions" loading="lazy" onload="this.classList.add('loaded')" />
       <div class="portfolio-overlay"></div>
@@ -1160,12 +1197,32 @@
       </div>
     </a>
 
-    <a href="gallery-weddings.html" class="portfolio-card">
+    <a href="gallery-weddings.html" class="portfolio-card" data-period="day">
       <img src="wedding-02.jpg"
            alt="Weddings" loading="lazy" onload="this.classList.add('loaded')" />
       <div class="portfolio-overlay"></div>
       <div class="portfolio-info">
         <h3 class="portfolio-title">Weddings</h3>
+        <span class="portfolio-cta">View Gallery</span>
+      </div>
+    </a>
+
+    <a href="gallery-pitchperfect.html" class="portfolio-card" data-period="night">
+      <img src="https://drive.google.com/thumbnail?id=1BzNdstZ867Duioi1OuwSH7e1dVRAsq_i&sz=w1600"
+           alt="Pitch Perfect" loading="lazy" onload="this.classList.add('loaded')" />
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-info">
+        <h3 class="portfolio-title">Pitch Perfect</h3>
+        <span class="portfolio-cta">View Gallery</span>
+      </div>
+    </a>
+
+    <a href="gallery-lankanvibes.html" class="portfolio-card" data-period="night">
+      <img src="community-events-thumbnail.jpg"
+           alt="Lankan Vibes" loading="lazy" onload="this.classList.add('loaded')" />
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-info">
+        <h3 class="portfolio-title">Lankan Vibes</h3>
         <span class="portfolio-cta">View Gallery</span>
       </div>
     </a>
@@ -1176,7 +1233,6 @@
 <!-- PRICING -->
 <section id="pricing">
   <div class="pricing-intro">
-    <p class="section-label">Birthdays, Baby Showers &amp; Celebrations</p>
     <h2 class="section-title"><em>Events</em></h2>
     <div class="divider"></div>
     <p class="section-body">
@@ -1506,6 +1562,14 @@
   function toggleAddons(el) {
     el.classList.toggle('open');
     el.nextElementSibling.classList.toggle('open');
+  }
+
+  // Day / Night portfolio toggle
+  function setGalleryMode(mode) {
+    document.getElementById('gallery').classList.toggle('night', mode === 'night');
+    document.querySelectorAll('.daynight-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
   }
 
   // Pre-fill Package of Interest from a pricing card's "Enquire Now" button

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Perfect — Spiridion Fernando Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --grey: #888;
+      --light-grey: #e8e8e8;
+      --accent: #c9a96e;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .logo-img { height: 72px; width: auto; display: block; }
+        .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+    .nav-back {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      transition: opacity 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-back:hover { opacity: 0.55; }
+    .nav-back svg { transition: transform 0.2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.55; }
+    .nav-cta {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--white);
+      padding: 12px 24px;
+      transition: box-shadow 0.2s;
+    }
+    .nav-cta:hover { box-shadow: inset 0 -3px 0 var(--accent); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { cursor: pointer; }
+    .nav-dropdown > a::after { content: ' \25BE'; font-size: 8px; vertical-align: middle; }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 6px 0;
+      list-style: none;
+      background: var(--black);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-width: 150px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 10px 20px;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 65px; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 99;
+      flex-direction: column;
+      padding: 16px 32px 24px;
+      gap: 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: opacity 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { opacity: 0.55; }
+
+    .gallery-hero {
+      padding: 140px 80px 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .section-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .gallery-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.05;
+    }
+    .gallery-hero h1 em { font-style: italic; }
+    .gallery-hero-desc {
+      font-size: 12px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.65);
+      max-width: 340px;
+      text-align: right;
+    }
+    .gallery-section { padding: 48px 80px 120px; }
+    .masonry { display: flex; gap: 6px; align-items: flex-start; }
+    .masonry-col { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .gallery-item {
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease, opacity 0.4s;
+      opacity: 0;
+    }
+    .gallery-item img.loaded { opacity: 1; }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 32px;
+      font-size: 28px; color: white; cursor: pointer; background: none; border: none; line-height: 1;
+    }
+    .lightbox-prev, .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: white; font-size: 32px;
+      cursor: pointer; padding: 16px; opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lightbox-prev:hover, .lightbox-next:hover { opacity: 1; }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-counter {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em; color: rgba(255,255,255,0.45);
+    }
+    footer {
+      background: var(--black); color: var(--white);
+      padding: 48px 80px; display: flex; align-items: center; justify-content: space-between;
+    }
+    footer .logo-main { color: var(--white); }
+    footer .logo-sub { color: rgba(255,255,255,0.4); }
+    .footer-copy { font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; }
+    .footer-cta {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; color: var(--white); background: var(--accent);
+      padding: 14px 28px; transition: background 0.2s;
+    }
+    .footer-cta:hover { background: rgba(201,169,110,0.8); }
+    @media (max-width: 1024px) {
+      nav { padding: 20px 32px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .gallery-hero { padding: 120px 32px 48px; flex-direction: column; align-items: flex-start; gap: 24px; }
+      .gallery-hero-desc { text-align: left; max-width: 100%; }
+      .gallery-section { padding: 32px 32px 80px; }
+      footer { flex-direction: column; gap: 24px; text-align: center; padding: 48px 32px; }
+    }
+    @media (max-width: 600px) { .masonry-col:nth-child(3) { display: none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><img src="logo-light.png" alt="Spiridion Fernando Photography" class="logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html#gallery">My Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li class="nav-dropdown">
+      <a href="index.html#pricing">Pricing</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="index.html#pricing">Events</a></li>
+        <li><a href="weddings-pricing.html">Weddings</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Book a Session</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#gallery" onclick="closeMenu()">My Work</a>
+  <a href="index.html#about" onclick="closeMenu()">About</a>
+  <a href="index.html#pricing" onclick="closeMenu()">Events</a>
+  <a href="weddings-pricing.html" onclick="closeMenu()">Weddings</a>
+  <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+  <a href="index.html#contact" onclick="closeMenu()" style="color: var(--white);">Book a Session</a>
+</div>
+
+<div class="gallery-hero">
+  <div>
+    <p class="section-label">Portfolio</p>
+    <h1>Pitch <em>Perfect</em></h1>
+  </div>
+  <p class="gallery-hero-desc">Energy, lights and real moments from Pitch Perfect — a night of music, performance and crowd energy, captured as it happened.</p>
+</div>
+
+<div class="gallery-section">
+  <div class="masonry" id="gallery-grid"></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&#215;</button>
+  <button class="lightbox-prev" onclick="changeImg(-1); event.stopPropagation()">&#8249;</button>
+  <img id="lightbox-img" src="" alt="Pitch Perfect event photo" />
+  <button class="lightbox-next" onclick="changeImg(1); event.stopPropagation()">&#8250;</button>
+  <span class="lightbox-counter" id="lightbox-counter"></span>
+</div>
+
+<footer>
+  <a href="index.html" class="logo"><img src="logo-light.png" alt="Spiridion Fernando Photography" class="logo-img"></a>
+  <a href="index.html#contact" class="footer-cta">Book a Session</a>
+  <p class="footer-copy">&copy; 2026 Spiridion Fernando Photography. All rights reserved.</p>
+</footer>
+
+<script>
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  const images = [
+    // TODO: populate
+  ];
+
+  const grid = document.getElementById('gallery-grid');
+  const cols = [[], [], []];
+  images.forEach((id, i) => cols[i % 3].push(`
+    <div class="gallery-item" onclick="openImg(${i})">
+      <img src="https://drive.google.com/thumbnail?id=${id}&sz=w1600"
+           alt="Pitch Perfect event moment" loading="lazy" onload="this.classList.add('loaded')" />
+    </div>`));
+  grid.innerHTML = cols.map(c => `<div class="masonry-col">${c.join('')}</div>`).join('');
+
+  let current = 0;
+  function openImg(i) {
+    current = i;
+    document.getElementById('lightbox-img').src = `https://drive.google.com/thumbnail?id=${images[i]}&sz=w2400`;
+    document.getElementById('lightbox-counter').textContent = `${i + 1} / ${images.length}`;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function changeImg(dir) {
+    current = (current + dir + images.length) % images.length;
+    openImg(current);
+  }
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox({ target: document.getElementById('lightbox') });
+    if (e.key === 'ArrowLeft') changeImg(-1);
+    if (e.key === 'ArrowRight') changeImg(1);
+  });
+</script>
+</body>
+</html>
