@@ -530,15 +530,15 @@
     }
     .pricing-card:hover { transform: translateY(-4px); }
     .pricing-card.featured {
-      background: var(--black);
-      color: var(--white);
+      background: var(--accent);
+      color: var(--black);
     }
     .pricing-badge {
       position: absolute;
       top: -12px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--accent);
+      background: var(--black);
       color: var(--white);
       font-size: 8px;
       font-weight: 500;
@@ -577,14 +577,14 @@
       color: var(--grey);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-duration { color: rgba(255,255,255,0.45); }
+    .pricing-card.featured .pricing-duration { color: rgba(0,0,0,0.5); }
     .pricing-divider {
       width: 32px;
       height: 1px;
       background: var(--light-grey);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.2); }
+    .pricing-card.featured .pricing-divider { background: rgba(0,0,0,0.2); }
     .pricing-tagline {
       font-size: 12px;
       font-style: italic;
@@ -592,7 +592,7 @@
       margin-bottom: 24px;
       line-height: 1.6;
     }
-    .pricing-card.featured .pricing-tagline { color: rgba(255,255,255,0.55); }
+    .pricing-card.featured .pricing-tagline { color: rgba(0,0,0,0.55); }
     .pricing-sub-label {
       font-size: 9px;
       font-weight: 500;
@@ -602,7 +602,7 @@
       margin-bottom: 10px;
       margin-top: 24px;
     }
-    .pricing-card.featured .pricing-sub-label { color: rgba(201,169,110,0.85); }
+    .pricing-card.featured .pricing-sub-label { color: rgba(0,0,0,0.7); }
     .ideally-for-list {
       margin-bottom: 0;
     }
@@ -621,8 +621,8 @@
       color: var(--black);
     }
     .pricing-card.featured .pricing-features li {
-      border-bottom-color: rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.8);
+      border-bottom-color: rgba(0,0,0,0.12);
+      color: rgba(0,0,0,0.75);
     }
     .pricing-features li::before {
       content: '—';
@@ -631,6 +631,7 @@
       flex-shrink: 0;
       margin-top: 3px;
     }
+    .pricing-card.featured .pricing-features li::before { color: var(--black); }
     .pricing-cta {
       display: block;
       text-align: center;
@@ -646,8 +647,8 @@
     }
     .pricing-cta:hover { background: var(--black); color: var(--white); }
     .pricing-card.featured .pricing-cta {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--black);
+      border-color: var(--black);
       color: var(--white);
     }
     .pricing-card.featured .pricing-cta:hover { background: var(--white); color: var(--black); }
@@ -1213,7 +1214,7 @@
         <li>25–40 handpicked &amp; professionally edited images</li>
         <li>Standard delivery</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Enquire Now</a>
+      <a href="#contact" class="pricing-cta" data-package="The Snapshot: $299">Enquire Now</a>
     </div>
 
     <!-- Tier 1 -->
@@ -1236,7 +1237,7 @@
         <li>One photographer</li>
         <li>50–100 handpicked &amp; professionally edited images</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Enquire Now</a>
+      <a href="#contact" class="pricing-cta" data-package="The Moment: $399">Enquire Now</a>
     </div>
 
     <!-- Tier 2 — Featured -->
@@ -1261,7 +1262,7 @@
         <li>100–200 handpicked &amp; professionally edited images</li>
         <li>Sneak peek images within 48 hours</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Enquire Now</a>
+      <a href="#contact" class="pricing-cta" data-package="The Full Story: $599 (Most Popular)">Enquire Now</a>
     </div>
 
     <!-- Tier 3 -->
@@ -1288,7 +1289,7 @@
         <li>Priority editing</li>
         <li>Dedicated portrait session (table by table, group or family)</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Enquire Now</a>
+      <a href="#contact" class="pricing-cta" data-package="The Chapter: $899">Enquire Now</a>
     </div>
   </div>
 
@@ -1506,6 +1507,22 @@
     el.classList.toggle('open');
     el.nextElementSibling.classList.toggle('open');
   }
+
+  // Pre-fill Package of Interest from a pricing card's "Enquire Now" button
+  function setPackageSelection(value) {
+    const select = document.getElementById('package');
+    if (!select || !value) return;
+    const match = Array.from(select.options).find(opt => opt.value === value);
+    if (match) select.value = value;
+  }
+
+  document.querySelectorAll('.pricing-cta[data-package]').forEach(btn => {
+    btn.addEventListener('click', () => setPackageSelection(btn.dataset.package));
+  });
+
+  // Coming from another page (e.g. the weddings pricing page) with ?package=... in the URL
+  const packageParam = new URLSearchParams(window.location.search).get('package');
+  if (packageParam) setPackageSelection(packageParam);
 </script>
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
