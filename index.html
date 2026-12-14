@@ -64,7 +64,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
       margin-top: 4px;
     }
     .logo-img {
@@ -85,9 +85,9 @@
       text-transform: uppercase;
       text-decoration: none;
       color: var(--black);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { opacity: 0.55; }
 
     .nav-dropdown { position: relative; }
     .nav-dropdown > a { cursor: pointer; }
@@ -172,10 +172,10 @@
       color: var(--black);
       padding: 14px 0;
       border-bottom: 1px solid var(--light-grey);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
     .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu a:hover { opacity: 0.55; }
 
     /* ─── HERO ────────────────────────────────────────── */
     #home {
@@ -200,7 +200,7 @@
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 24px;
     }
     .hero-heading {
@@ -213,12 +213,12 @@
     }
     .hero-heading em {
       font-style: italic;
-      color: var(--accent);
+      color: var(--black);
     }
     .hero-body {
       font-size: 13px;
       line-height: 1.9;
-      color: var(--grey);
+      color: var(--black);
       max-width: 480px;
       margin-bottom: 48px;
     }
@@ -249,9 +249,9 @@
       color: var(--black);
       border-bottom: 1px solid var(--black);
       padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
+      transition: opacity 0.2s;
     }
-    .btn-secondary:hover { color: var(--accent); border-color: var(--accent); }
+    .btn-secondary:hover { opacity: 0.55; }
 
     /* ─── SECTION WRAPPER ─────────────────────────────── */
     section { padding: 120px 80px; }
@@ -260,7 +260,7 @@
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 16px;
     }
     .section-title {
@@ -274,7 +274,7 @@
     .section-body {
       font-size: 13px;
       line-height: 1.9;
-      color: var(--grey);
+      color: var(--black);
       max-width: 520px;
     }
     .divider {
@@ -335,7 +335,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       display: block;
       margin-bottom: 8px;
     }
@@ -358,8 +358,8 @@
       transition: color 0.2s, border-color 0.2s;
     }
     .portfolio-card:hover .portfolio-cta {
-      color: var(--accent);
-      border-color: var(--accent);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.7);
     }
 
     /* Lightbox (kept for gallery pages) */
@@ -440,7 +440,7 @@
       z-index: 1;
       pointer-events: none;
     }
-    #about .section-label { color: var(--accent); }
+    #about .section-label { color: var(--black); }
     #about .section-title { color: var(--white); }
     #about .section-body { color: rgba(255,255,255,0.55); }
     #about .divider { background: var(--accent); }
@@ -449,7 +449,7 @@
       font-size: 28px;
       font-style: italic;
       font-weight: 300;
-      color: var(--accent);
+      color: var(--black);
       margin-top: 40px;
     }
     .about-mosaic {
@@ -493,7 +493,7 @@
       padding-bottom: 4px;
       transition: border-color 0.2s, color 0.2s;
     }
-    .instagram-link:hover { color: var(--accent); border-color: var(--accent); }
+    .instagram-link:hover { color: var(--white); border-color: rgba(255,255,255,0.6); }
 
     /* ─── PRICING ─────────────────────────────────────── */
     #pricing { background: #f5f3ef; }
@@ -530,8 +530,8 @@
     }
     .pricing-card:hover { transform: translateY(-4px); }
     .pricing-card.featured {
-      background: #4e2f1f;
-      color: var(--white);
+      background: #ede3d3;
+      color: var(--black);
     }
     .pricing-badge {
       position: absolute;
@@ -552,7 +552,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 16px;
     }
     .pricing-name {
@@ -574,35 +574,35 @@
     }
     .pricing-duration {
       font-size: 11px;
-      color: var(--grey);
+      color: var(--black);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-duration { color: rgba(255,255,255,0.6); }
+    .pricing-card.featured .pricing-duration { color: rgba(0,0,0,0.5); }
     .pricing-divider {
       width: 32px;
       height: 1px;
       background: var(--light-grey);
       margin-bottom: 32px;
     }
-    .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.25); }
+    .pricing-card.featured .pricing-divider { background: rgba(0,0,0,0.15); }
     .pricing-tagline {
       font-size: 12px;
       font-style: italic;
-      color: var(--grey);
+      color: var(--black);
       margin-bottom: 24px;
       line-height: 1.6;
     }
-    .pricing-card.featured .pricing-tagline { color: rgba(255,255,255,0.6); }
+    .pricing-card.featured .pricing-tagline { color: rgba(0,0,0,0.55); }
     .pricing-sub-label {
       font-size: 9px;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 10px;
       margin-top: 24px;
     }
-    .pricing-card.featured .pricing-sub-label { color: var(--accent); }
+    .pricing-card.featured .pricing-sub-label { color: rgba(0,0,0,0.7); }
     .ideally-for-list {
       margin-bottom: 0;
     }
@@ -621,17 +621,17 @@
       color: var(--black);
     }
     .pricing-card.featured .pricing-features li {
-      border-bottom-color: rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.85);
+      border-bottom-color: rgba(0,0,0,0.12);
+      color: rgba(0,0,0,0.75);
     }
     .pricing-features li::before {
       content: '—';
-      color: var(--accent);
+      color: var(--black);
       font-size: 10px;
       flex-shrink: 0;
       margin-top: 3px;
     }
-    .pricing-card.featured .pricing-features li::before { color: var(--accent); }
+    .pricing-card.featured .pricing-features li::before { color: var(--black); }
     .pricing-cta {
       display: block;
       text-align: center;
@@ -669,10 +669,10 @@
       font-weight: 400;
       margin: 0 0 4px;
     }
-    .keepsake-name span { color: var(--accent); }
+    .keepsake-name span { color: var(--black); }
     .keepsake-desc {
       font-size: 12px;
-      color: var(--grey);
+      color: var(--black);
       margin: 0;
       max-width: 520px;
     }
@@ -713,7 +713,7 @@
       border-bottom: 1px solid var(--accent);
       text-decoration: none;
     }
-    .section-crosslink a:hover { color: var(--accent); }
+    .section-crosslink a:hover { opacity: 0.55; }
     .packages-title {
       text-align: left;
       margin-bottom: 32px;
@@ -758,7 +758,7 @@
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
       text-align: left;
       padding: 0 0 12px;
       border-bottom: 1px solid var(--light-grey);
@@ -781,7 +781,7 @@
     .addons-table td small {
       display: block;
       font-size: 10px;
-      color: var(--grey);
+      color: var(--black);
       font-family: 'Montserrat', sans-serif;
       margin-top: 2px;
     }
@@ -789,7 +789,7 @@
       margin-top: 48px;
       text-align: center;
       font-size: 12px;
-      color: var(--grey);
+      color: var(--black);
       line-height: 1.8;
     }
 
@@ -820,7 +820,7 @@
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
     }
     .form-group input,
     .form-group select,
@@ -878,7 +878,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 8px;
     }
     .contact-item-value {
@@ -904,7 +904,7 @@
       margin-bottom: 16px;
       font-size: 10px;
       letter-spacing: 0.1em;
-      color: var(--grey);
+      color: var(--black);
     }
     .avail-dot {
       width: 8px; height: 8px;
@@ -943,7 +943,7 @@
     }
     .avail-note {
       font-size: 10px;
-      color: var(--grey);
+      color: var(--black);
       margin-top: 3px;
     }
     .avail-footer {
@@ -1005,7 +1005,7 @@
       color: rgba(255,255,255,0.45);
       transition: color 0.2s;
     }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
     .footer-copy {
       font-size: 10px;
       color: rgba(255,255,255,0.25);
@@ -1068,7 +1068,7 @@
   <a href="#pricing" onclick="closeMenu()">Events</a>
   <a href="weddings-pricing.html" onclick="closeMenu()">Weddings</a>
   <a href="#contact" onclick="closeMenu()">Contact</a>
-  <a href="#contact" onclick="closeMenu()" style="color:var(--accent);">Book a Session</a>
+  <a href="#contact" onclick="closeMenu()" style="color: var(--black);">Book a Session</a>
 </div>
 
 <!-- HERO -->

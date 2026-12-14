@@ -59,7 +59,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
       margin-top: 4px;
     }
     .nav-links {
@@ -74,9 +74,9 @@
       text-transform: uppercase;
       text-decoration: none;
       color: var(--black);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { opacity: 0.55; }
     .nav-dropdown { position: relative; }
     .nav-dropdown > a { cursor: pointer; }
     .nav-dropdown > a::after { content: ' \25BE'; font-size: 8px; vertical-align: middle; }
@@ -157,10 +157,10 @@
       color: var(--black);
       padding: 14px 0;
       border-bottom: 1px solid var(--light-grey);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
     .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu a:hover { opacity: 0.55; }
 
     /* ─── TITLE PAGE HERO ────────────────────────────── */
     .title-hero {
@@ -195,11 +195,11 @@
       letter-spacing: 0.25em;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--grey);
+      color: var(--black);
       margin-bottom: 40px;
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
-    .back-link:hover { color: var(--accent); }
+    .back-link:hover { opacity: 0.55; }
     .back-link svg { width: 14px; height: 14px; }
     .page-hero-inner {
       display: flex;
@@ -212,7 +212,7 @@
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 16px;
     }
     .page-title {
@@ -254,7 +254,7 @@
     }
     .page-hero-meta p {
       font-size: 11px;
-      color: var(--grey);
+      color: var(--black);
       line-height: 2;
       letter-spacing: 0.06em;
     }
@@ -398,7 +398,7 @@
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -420,7 +420,7 @@
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 16px;
     }
     .cta-strip h2 {
@@ -462,7 +462,7 @@
       transition: color 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
-    .btn-outline:hover { color: var(--accent); border-color: var(--accent); }
+    .btn-outline:hover { color: var(--white); border-color: rgba(255,255,255,0.7); }
 
     /* ─── FOOTER ──────────────────────────────────────── */
     footer {
@@ -503,7 +503,7 @@
       color: rgba(255,255,255,0.35);
       transition: color 0.2s;
     }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
 
     /* ─── RESPONSIVE ──────────────────────────────────── */
     @media (max-width: 1024px) {

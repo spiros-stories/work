@@ -59,7 +59,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--grey);
+      color: var(--black);
       margin-top: 4px;
     }
     .nav-back {
@@ -68,13 +68,13 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--grey);
-      transition: color 0.2s;
+      color: var(--black);
+      transition: opacity 0.2s;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .nav-back:hover { color: var(--accent); }
+    .nav-back:hover { opacity: 0.55; }
     .nav-back svg { transition: transform 0.2s; }
     .nav-back:hover svg { transform: translateX(-3px); }
 
@@ -90,9 +90,9 @@
       text-transform: uppercase;
       text-decoration: none;
       color: var(--black);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { opacity: 0.55; }
     .nav-cta {
       font-size: 10px;
       font-weight: 500;
@@ -174,10 +174,10 @@
       color: var(--black);
       padding: 14px 0;
       border-bottom: 1px solid var(--light-grey);
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
     .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu a:hover { opacity: 0.55; }
 
     /* ─── GALLERY HERO ────────────────────────────────── */
     .gallery-hero {
@@ -192,7 +192,7 @@
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--black);
       margin-bottom: 16px;
     }
     .gallery-hero h1 {
@@ -204,7 +204,7 @@
     .gallery-hero h1 em { font-style: italic; }
     .gallery-meta {
       font-size: 11px;
-      color: var(--grey);
+      color: var(--black);
       letter-spacing: 0.1em;
       text-align: right;
     }
@@ -353,7 +353,7 @@
   <a href="index.html#pricing" onclick="closeMenu()">Events</a>
   <a href="weddings-pricing.html" onclick="closeMenu()">Weddings</a>
   <a href="index.html#contact" onclick="closeMenu()">Contact</a>
-  <a href="index.html#contact" onclick="closeMenu()" style="color:var(--accent);">Book a Session</a>
+  <a href="index.html#contact" onclick="closeMenu()" style="color: var(--black);">Book a Session</a>
 </div>
 
 <div class="gallery-hero">
