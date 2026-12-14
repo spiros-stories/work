@@ -19,6 +19,8 @@
         --badge-yes: #1e3d28; --badge-no: #3d1e1e;
         color-scheme: dark;
       }
+      html:not([data-theme="light"]) .logo-img-light { display: none; }
+      html:not([data-theme="light"]) .logo-img-dark { display: block; }
     }
     :root[data-theme="dark"] {
       --bg: #141412; --fg: #e8e5de; --muted: #888880;
@@ -26,6 +28,8 @@
       --badge-yes: #1e3d28; --badge-no: #3d1e1e;
       color-scheme: dark;
     }
+    html[data-theme="dark"] .logo-img-light { display: none; }
+    html[data-theme="dark"] .logo-img-dark { display: block; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--fg);
@@ -35,6 +39,7 @@
     header { text-align: center; padding-bottom: 32px; border-bottom: 1px solid var(--rule); margin-bottom: 40px; }
     header a { display: inline-block; margin-bottom: 20px; }
     header img { height: 64px; width: auto; }
+    .logo-img-dark { display: none; }
     header h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: 0.04em; line-height: 1.2; }
     header p { font-size: 0.78rem; color: var(--muted); margin-top: 10px; letter-spacing: 0.02em; }
 
@@ -149,7 +154,7 @@
 <body>
 
 <header>
-  <a href="index.html"><img src="logo-light.png" alt="Spiridion Fernando Photography"></a>
+  <a href="index.html"><img src="logo-dark.png" alt="Spiridion Fernando Photography" class="logo-theme-img logo-img-light"><img src="logo-light.png" alt="Spiridion Fernando Photography" class="logo-theme-img logo-img-dark"></a>
   <h1>Client Agreement</h1>
   <p>Please read the terms below, select your photo usage preferences, and sign to confirm. A copy will be sent to you and to Spiridion.</p>
 </header>
