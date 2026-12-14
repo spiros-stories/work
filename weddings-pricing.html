@@ -193,6 +193,19 @@
       background: var(--accent);
       margin: 24px 0;
     }
+    .intro-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .intro-photos img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      background: var(--light-grey);
+    }
 
     /* ─── PRICING ─────────────────────────────────────── */
     #packages { background: #f5f3ef; padding: 64px 80px 120px; }
@@ -497,6 +510,7 @@
       .hamburger { display: flex; }
       .nav-cta { display: none; }
       #page-header { padding: 140px 32px 32px; }
+      .intro-photos { grid-template-columns: 1fr; }
       #packages { padding: 48px 32px 80px; }
       .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
       .pricing-card.featured { margin: -16px 0; }
@@ -545,6 +559,12 @@
     the scale of a full wedding production — from a registry office elopement to a small
     celebration with the people who matter most. Three packages, built around intimate ceremonies.
   </p>
+
+  <div class="intro-photos">
+    <img src="wedding-02.jpg" alt="Bride and groom exchanging vows on the beach">
+    <img src="wedding-01.jpg" alt="Celebrant and bride sharing a laugh during the ceremony">
+    <img src="wedding-06.jpg" alt="Close-up of the couple holding hands after the ceremony">
+  </div>
 </section>
 
 <!-- PACKAGES -->

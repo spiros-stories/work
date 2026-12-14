@@ -504,6 +504,19 @@
       .pricing-intro { padding-left: 40px; }
     }
     .pricing-intro .section-body { max-width: none; }
+    .intro-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .intro-photos img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      background: var(--light-grey);
+    }
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -1017,6 +1030,7 @@
       .form-row { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 32px; text-align: center; padding: 48px 32px; }
       .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .intro-photos { grid-template-columns: 1fr; }
     }
     @media (max-width: 500px) {
       .portfolio-grid { grid-template-columns: 1fr; }
@@ -1171,6 +1185,12 @@
       family milestones and community events. Three packages, sized to the length and scale of your event —
       plus a shorter Key Moments option below if you just need an hour.
     </p>
+
+    <div class="intro-photos">
+      <img src="https://drive.google.com/thumbnail?id=1g6cbvmo0Q8K_5tOvpYjrkmh3xTHLOejB&sz=w800" alt="Kids sharing a candid moment at a birthday party">
+      <img src="https://drive.google.com/thumbnail?id=1whCBr3aDjKxpQIgLn8YaKWbIGfotMU4V&sz=w800" alt="Mum celebrating at a baby shower">
+      <img src="https://drive.google.com/thumbnail?id=1PgptWo1vvj7gVbgSnEXyTHPKadn_wbPp&sz=w800" alt="Family smiling together at a special occasion celebration">
+    </div>
   </div>
 
   <p class="section-title packages-title"><em>Pricing</em></p>
