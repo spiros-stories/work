@@ -297,30 +297,39 @@
       gap: 24px;
     }
     .daynight-toggle {
+      position: relative;
       display: inline-flex;
       border: 1px solid var(--black);
     }
-    #gallery.night .daynight-toggle { border-color: var(--white); }
+    #gallery.night .daynight-toggle { border-color: rgba(255,255,255,0.3); }
+    .daynight-thumb {
+      position: absolute;
+      top: -1px; bottom: -1px; left: -1px;
+      width: 50%;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(.65,0,.35,1);
+      z-index: 2;
+    }
+    #gallery.night .daynight-thumb { transform: translateX(100%); }
     .daynight-btn {
+      position: relative;
+      z-index: 1;
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      background: none;
       border: none;
       cursor: pointer;
       padding: 10px 22px;
-      color: var(--black);
-      transition: background 0.2s, color 0.2s;
     }
-    #gallery.night .daynight-btn { color: var(--white); }
-    .daynight-btn.active { background: var(--black); color: var(--white); }
-    #gallery.night .daynight-btn.active { background: var(--white); color: var(--black); }
+    .daynight-btn[data-mode="day"] { background: var(--white); color: var(--black); }
+    .daynight-btn[data-mode="night"] { background: var(--black); color: var(--white); }
     .portfolio-card[data-period="night"] { display: none; }
     #gallery.night .portfolio-card[data-period="day"] { display: none; }
     #gallery.night .portfolio-card[data-period="night"] { display: block; }
-    #gallery.night .portfolio-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
+    #gallery.night .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
 
     .portfolio-grid {
       display: grid;
@@ -1151,7 +1160,8 @@
   <div class="gallery-header">
     <h2 class="section-title">My Work</h2>
     <div class="daynight-toggle" role="group" aria-label="Day or night portfolio">
-      <button type="button" class="daynight-btn active" data-mode="day" onclick="setGalleryMode('day')">Day</button>
+      <span class="daynight-thumb"></span>
+      <button type="button" class="daynight-btn" data-mode="day" onclick="setGalleryMode('day')">Day</button>
       <button type="button" class="daynight-btn" data-mode="night" onclick="setGalleryMode('night')">Night</button>
     </div>
   </div>
@@ -1567,9 +1577,6 @@
   // Day / Night portfolio toggle
   function setGalleryMode(mode) {
     document.getElementById('gallery').classList.toggle('night', mode === 'night');
-    document.querySelectorAll('.daynight-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
-    });
   }
 
   // Pre-fill Package of Interest from a pricing card's "Enquire Now" button
