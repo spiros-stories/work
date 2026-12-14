@@ -519,12 +519,12 @@
     }
     .pricing-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
       gap: 2px;
     }
     .pricing-card {
       background: var(--white);
-      padding: 48px 40px;
+      padding: 40px 28px;
       position: relative;
       transition: transform 0.2s;
     }
@@ -1180,8 +1180,8 @@
     <div class="divider"></div>
     <p class="section-body">
       Candid, unposed photography for the celebrations that bring your people together: birthdays, baby showers,
-      family milestones and community events. Three packages, sized to the length and scale of your event.
-      Plus a shorter Key Moments option below if you just need an hour.
+      family milestones and community events. Four packages, sized to the length and scale of your event,
+      from a quick one-hour Snapshot to a full day documented.
     </p>
 
     <div class="intro-photos">
@@ -1194,6 +1194,28 @@
   <p class="section-title packages-title"><em>Pricing</em></p>
 
   <div class="pricing-grid">
+    <!-- Tier 0 -->
+    <div class="pricing-card">
+      <p class="pricing-name">The Snapshot</p>
+      <p class="pricing-price"><sup>$</sup>299</p>
+      <p class="pricing-duration">Up to 1 hour coverage</p>
+      <div class="pricing-divider"></div>
+      <p class="pricing-sub-label">Ideally For</p>
+      <ul class="pricing-features ideally-for-list">
+        <li>Quick celebrations and catch-ups</li>
+        <li>Cake smash or cutting moments</li>
+        <li>Short gender reveals</li>
+        <li>A quick family or friend get-together</li>
+      </ul>
+      <p class="pricing-sub-label">Includes</p>
+      <ul class="pricing-features" style="margin-bottom: 40px;">
+        <li>One photographer</li>
+        <li>25–40 handpicked &amp; professionally edited images</li>
+        <li>Standard delivery</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">Enquire Now</a>
+    </div>
+
     <!-- Tier 1 -->
     <div class="pricing-card">
       <p class="pricing-name">The Moment</p>
@@ -1268,14 +1290,6 @@
       </ul>
       <a href="#contact" class="pricing-cta">Enquire Now</a>
     </div>
-  </div>
-
-  <div class="keepsake-strip">
-    <div>
-      <p class="keepsake-name">Key Moments — <span>$299</span></p>
-      <p class="keepsake-desc">A shorter session for a quick celebration: 1 hour, 25–40 handpicked &amp; professionally edited images, standard delivery.</p>
-    </div>
-    <a href="#contact" class="keepsake-cta">Enquire Now</a>
   </div>
 
   <div class="addons">
@@ -1432,7 +1446,7 @@
           <option>The Moment: $399</option>
           <option>The Full Story: $599 (Most Popular)</option>
           <option>The Chapter: $899</option>
-          <option>Key Moments: $299</option>
+          <option>The Snapshot: $299</option>
           <option>The Elopement: $899 (Wedding)</option>
           <option>The Intimate Wedding: $1,399 (Wedding, Most Popular)</option>
           <option>The Celebration: $1,899 (Wedding)</option>
