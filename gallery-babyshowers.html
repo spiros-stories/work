@@ -396,7 +396,7 @@
   const cols = [[], [], []];
   images.forEach((id, i) => cols[i % 3].push(`
     <div class="gallery-item" onclick="openImg(${i})">
-      <img src="https://drive.google.com/thumbnail?id=${id}&sz=w800"
+      <img src="https://drive.google.com/thumbnail?id=${id}&sz=w1600"
            alt="Baby shower moment" loading="lazy" onload="this.classList.add('loaded')" />
     </div>`));
   grid.innerHTML = cols.map(c => `<div class="masonry-col">${c.join('')}</div>`).join('');
@@ -404,7 +404,7 @@
   let current = 0;
   function openImg(i) {
     current = i;
-    document.getElementById('lightbox-img').src = `https://drive.google.com/thumbnail?id=${images[i]}&sz=w1600`;
+    document.getElementById('lightbox-img').src = `https://drive.google.com/thumbnail?id=${images[i]}&sz=w2400`;
     document.getElementById('lightbox-counter').textContent = `${i + 1} / ${images.length}`;
     document.getElementById('lightbox').classList.add('open');
     document.body.style.overflow = 'hidden';
